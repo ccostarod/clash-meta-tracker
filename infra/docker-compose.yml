@@ -1,0 +1,35 @@
+version: '3.8'
+
+services:
+  # 1. Nosso Data Lake Local (Camadas Bronze e Silver)
+  minio:
+    image: minio/minio
+    container_name: cr_lakehouse
+    ports:
+      - "9000:9000" # Porta da API (onde o Python/boto3 vai conectar)
+      - "9001:9001" # Porta da Interface Web (Para você ver os arquivos)
+    environment:
+      MINIO_ROOT_USER: "admin"
+      MINIO_ROOT_PASSWORD: "password123"
+    command: server /data --console-address ":9001"
+    volumes:
+      - minio_data:/data
+    restart: unless-stopped
+
+  # 2. Banco Analítico/Servidor (Camada Gold para o App Web)
+  postgres:
+    image: postgres:15
+    container_name: cr_postgres
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: "admin"
+      POSTGRES_PASSWORD: "password123"
+      POSTGRES_DB: "clash_meta_gold"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    restart: unless-stopped
+
+volumes:
+  minio_data:
+  pg_data:
