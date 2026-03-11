@@ -1,0 +1,24 @@
+# Ambientes Virtuais Python
+.venv/
+**/.venv/
+
+# Arquivos temporários do Python e caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+
+# Variáveis de ambiente
+.env
+**/.env
+
+# Dados locais
+data-pipeline/data/
+
+# Node
+node_modules/
+**/node_modules/
+.next/
+dist/
+build/
