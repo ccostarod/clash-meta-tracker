@@ -15,6 +15,7 @@ __pycache__/
 
 # Dados locais
 data-pipeline/data/
+data-pipeline/clash-meta/data/
 
 # Node
 node_modules/
