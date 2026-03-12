@@ -1,7 +1,7 @@
 from dagster import Definitions, EnvVar
 
 from assets import all_assets
-from resources import MinioStorageResource, SupercellAPIResource
+from resources import DuckDBResource, MinioStorageResource, SupercellAPIResource
 
 defs = Definitions(
     assets=all_assets,
@@ -14,6 +14,9 @@ defs = Definitions(
             endpoint_url=EnvVar("MINIO_ENDPOINT"),
             access_key=EnvVar("MINIO_ACCESS_KEY"),
             secret_key=EnvVar("MINIO_SECRET_KEY"),
+        ),
+        "duckdb": DuckDBResource(
+            database_path=EnvVar("DUCKDB_PATH"),
         ),
     }
 )
