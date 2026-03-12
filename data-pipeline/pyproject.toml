@@ -1,14 +1,28 @@
 [project]
 name = "data-pipeline"
 version = "0.1.0"
-description = "Add your description here"
+description = "Pipeline de ingestão e transformação de dados do Clash Royale (Bronze → Silver → Gold)"
 readme = "README.md"
-requires-python = ">=3.14"
+requires-python = ">=3.12"
 dependencies = [
     "aiohttp>=3.13.3",
     "boto3>=1.42.66",
-    "dagster>=1.12.18",
-    "dagster-webserver>=1.12.18",
+    "dagster",
+    "dagster-webserver",
+    "python-dotenv>=0.21.0",
     "pydantic-settings>=2.13.1",
     "requests>=2.32.5",
 ]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.9",
+]
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]
+
+[tool.dagster]
+python_file = "definitions.py"
+module_name = "definitions"

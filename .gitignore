@@ -15,7 +15,24 @@ __pycache__/
 
 # Dados locais
 data-pipeline/data/
-data-pipeline/clash-meta/data/
+data-pipeline/.tmp_dagster_home_*/
+
+# Dagster home (runtime: SQLite, logs, histórico de runs) — dagster.yaml é versionado
+data-pipeline/.dagster/history/
+data-pipeline/.dagster/logs/
+data-pipeline/.dagster/storage/
+data-pipeline/.dagster/schedules/
+data-pipeline/.dagster/.nux/
+data-pipeline/.dagster/.telemetry/
+data-pipeline/.dagster/*.db
+data-pipeline/.dagster/*.db-shm
+data-pipeline/.dagster/*.db-wal
+
+# Temporarios
+*.tmp
+*.temp
+tmp/
+**/tmp/
 
 # Node
 node_modules/

@@ -1,0 +1,7 @@
+# Configuração persistente do Dagster para desenvolvimento local.
+# Define este diretório como DAGSTER_HOME antes de rodar `dagster dev`:
+#
+#   PowerShell:  $env:DAGSTER_HOME = "$PWD\.dagster"
+#   Bash/Linux:  export DAGSTER_HOME="$(pwd)/.dagster"
+#
+# Os arquivos de runtime (SQLite, logs) são gerados aqui e ignorados pelo git.
