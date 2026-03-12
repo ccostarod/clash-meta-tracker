@@ -1,5 +1,5 @@
 import asyncio
-from typing import Any, Dict, List
+from typing import Any
 
 import aiohttp
 from dagster import ConfigurableResource
@@ -16,12 +16,12 @@ class SupercellAPIResource(ConfigurableResource):
     request_timeout: int = 30
     max_retries: int = 3
 
-    def _get_headers(self) -> Dict[str, str]:
+    def _get_headers(self) -> dict[str, str]:
         return {"Authorization": f"Bearer {self.api_key}"}
 
     async def fetch_endpoint(
         self, session: aiohttp.ClientSession, endpoint: str
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any] | list:
         """GET assíncrono com timeout e retry exponencial para erros transitórios."""
         url = f"{self.base_url}{endpoint}"
         timeout = aiohttp.ClientTimeout(total=self.request_timeout)
@@ -49,8 +49,8 @@ class SupercellAPIResource(ConfigurableResource):
         raise last_exc
 
     async def fetch_all_battlelogs(
-        self, player_tags: List[str], max_concurrency: int = 50
-    ) -> List[Dict[str, Any]]:
+        self, player_tags: list[str], max_concurrency: int = 50
+    ) -> list[dict[str, Any]]:
         """
         Busca os battlelogs de múltiplos jogadores simultaneamente.
         Usa um Semaphore para não sermos banidos por excesso de requisições (429).

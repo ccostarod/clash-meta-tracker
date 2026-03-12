@@ -29,9 +29,9 @@ class MinioStorageResource(ConfigurableResource):
             config = Config(signature_version="s3v4")
         )
     
-    def put_json(self, bucket: str, key: str, data: dict):
+    def put_json(self, bucket: str, key: str, data: dict | list):
         """
-        Salva um dicionário Python como arquivo JSON no MinIO.
+        Salva um dicionário ou lista Python como arquivo JSON no MinIO.
         """
         client = self._get_client()
 
@@ -61,3 +61,5 @@ class MinioStorageResource(ConfigurableResource):
                 print(f"Bucket {bucket} criado com sucesso")
             else:
                 raise
+
+# TODO: implementar get_json e list_objects para a silver layer
