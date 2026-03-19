@@ -10,7 +10,7 @@ services:
       - "9001:9001" # Porta da Interface Web (Para você ver os arquivos)
     environment:
       MINIO_ROOT_USER: "admin"
-      MINIO_ROOT_PASSWORD: "password123"
+      MINIO_ROOT_PASSWORD: "admin123"
     command: server /data --console-address ":9001"
     volumes:
       - minio_data:/data

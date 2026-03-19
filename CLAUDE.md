@@ -27,7 +27,7 @@ docker compose up -d
 
 ## Data Pipeline (`data-pipeline/`)
 
-Uses **Python + Dagster + uv**. Requires Python 3.14+.
+Uses **Python + Dagster + uv**. Requires Python 3.12+.
 
 ```bash
 cd data-pipeline
@@ -36,12 +36,21 @@ uv sync                # Install dependencies
 uv run dagster dev     # Launch Dagster UI at http://localhost:3000
 ```
 
+### Dev Commands
+
+```bash
+uv run pytest          # Run tests
+uv run ruff check .    # Lint (rules: E, F, I)
+uv run ruff format .   # Format
+```
+
 ### Architecture
 
 - **`definitions.py`** — Dagster entrypoint; wires resources to assets
 - **`resources/supercell_api.py`** — `SupercellAPIResource`: async HTTP client (aiohttp) with exponential backoff and semaphore-limited concurrency for batch battlelog fetching
 - **`resources/minio_storage.py`** — `MinioStorageResource`: boto3-based S3 client abstracted for the MinIO lakehouse (create bucket, put JSON)
-- **`assets/bronze_layer.py`** — Bronze-layer assets; each asset fetches from Supercell API and stores raw JSON to MinIO `bronze/` bucket
+- **`resources/database.py`** — `DuckDBResource`: thin wrapper around duckdb for DDL/DML execution and SELECT queries
+- **`assets/bronze_layer.py`** — Bronze-layer assets with this dependency chain: `raw_seasons` → `raw_player_ranking` → `raw_player_battlelog`; `raw_seasons` returns the current season ID as a string passed downstream
 - **`assets/__init__.py`** — Collects all asset modules via `load_assets_from_modules`
 
 ### Lakehouse Layers
@@ -67,3 +76,4 @@ uv run dagster dev     # Launch Dagster UI at http://localhost:3000
 | `MINIO_ENDPOINT`       | `http://localhost:9000`            |
 | `MINIO_ACCESS_KEY`     | MinIO access key                   |
 | `MINIO_SECRET_KEY`     | MinIO secret key                   |
+| `DUCKDB_PATH`          | DuckDB file path (`:memory:` for in-memory) |
